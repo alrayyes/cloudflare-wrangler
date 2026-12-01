@@ -20,7 +20,7 @@
 		"lint:prose": ".tools/vale --glob='!{styles/**,CHANGELOG.md,.claude/**,openspec/**}' --minAlertLevel=error .",
 		"lint:prose:advice": ".tools/vale --glob='!{styles/**,CHANGELOG.md,.claude/**,openspec/**}' .",
 		"prepare": "test -n \"$CI\" || lefthook install",
-		"prose:sync": "bun run scripts/install-vale.ts && .tools/vale sync"
+		"prose:sync": "bun run scripts/install-vale.ts && PATH=\".tools:$PATH\" ./scripts/sync-vale-styles.sh"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.9",
