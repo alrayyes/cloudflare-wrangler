@@ -110,6 +110,7 @@ jobs:
         with:
           bun-version-file: .bun-version
       - run: bun install --frozen-lockfile
+      - run: ./scripts/test-sync-vale-styles.sh
       # Fetches the pinned Vale binary and its style packages. They are not
       # committed; only the House vocabulary under styles/config is ours.
       - run: bun run prose:sync
