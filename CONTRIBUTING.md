@@ -53,8 +53,8 @@ fixes nothing. And **LTeX can fail a build where Vale mostly cannot** —
 mechanics have a right answer, style is advice, and style that blocks a merge
 teaches people `--no-verify`.
 
-`bun run format` fixes almost every Prettier or markdownlint complaint. If
-`lint:format` is red, run it rather than arguing with a rule.
+`bun run format` fixes almost every complaint from Prettier or the Markdown
+linter. If `lint:format` is red, run it rather than arguing with a rule.
 
 A gotcha worth knowing before it costs you a red pipeline: **Vale and LTeX keep
 separate dictionaries and neither reads the other.** A new product name or
