@@ -85,17 +85,11 @@ jobs:
   ltex:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    # The release is ~300MB and carries its own Java. This image is built once
-    # by alrayyes/ltex-cli-plus rather than fetched fresh on every run, so
-    # ltex-cli-plus is already on PATH and there's nothing left to cache.
-    container:
-      image: ghcr.io/alrayyes/ltex-cli-plus@sha256:bf8c54087ad5418da57d9ef5a9604b4dd70aa0737fa0d732b2a2d5cd81e64c18 # 18.7.0
     steps:
-      # The image carries the CLI and nothing else - checkout needs git.
-      - run: apt-get update && apt-get install -y --no-install-recommends git
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # The script directly rather than `bun run lint:grammar`, which is all
-      # that script does anyway - this job has no other use for a bun install.
+      # Runs ghcr.io/alrayyes/ltex-cli-plus under the runner's docker, from the
+      # tag and digest .github/ltex/Dockerfile pins, so Dependabot bumps it there.
+      - run: ./scripts/test-prose-images.sh
       - run: sh scripts/ltex.sh
 
   # Style. House voice, weasel words, wordiness. Advice rather than a verdict:
@@ -109,11 +103,7 @@ jobs:
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version-file: .bun-version
-      - run: bun install --frozen-lockfile
-      - run: ./scripts/test-sync-vale-styles.sh
-      # Fetches the pinned Vale binary and its style packages. They are not
-      # committed; only the House vocabulary under styles/config is ours.
-      - run: bun run prose:sync
+      # From the image .github/vale/Dockerfile pins, the same one the hooks run.
       - run: bun run lint:prose:advice
 
   dockerfile:

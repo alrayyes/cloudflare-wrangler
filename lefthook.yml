@@ -17,12 +17,11 @@ pre-push:
       run: bun run lint:md
     - name: sort-package-json
       run: bunx --bun sort-package-json --check
-    # A fake vale and sleep, so it needs no network.
-    - name: vale-sync-test
-      run: ./scripts/test-sync-vale-styles.sh
-    # Grammar and spelling. Here rather than in pre-commit because the first
-    # run fetches a ~300MB archive carrying its own Java; after that it is
-    # cached outside the repo and a run over three documents is seconds.
+    # A fake docker, so it needs no network.
+    - name: prose-images-test
+      run: ./scripts/test-prose-images.sh
+    # Grammar and spelling, from the pinned ltex-cli-plus image. Here rather
+    # than in pre-commit because it starts a JVM.
     - name: ltex
       run: bun run lint:grammar
 
@@ -79,4 +78,4 @@ pre-commit:
         - CHANGELOG.md
         - ".claude/**"
         - "openspec/**"
-      run: .tools/vale --minAlertLevel=error {staged_files}
+      run: ./scripts/vale.sh --minAlertLevel=error {staged_files}
