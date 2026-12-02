@@ -42,7 +42,6 @@ bun run format          # prettier, writing: markdown and yaml layout
 bun run lint:format     # prettier, check only
 bun run lint:md         # markdownlint: structure, and an 80 column limit
 bun run lint:grammar    # ltex: grammar and spelling. Fails the build
-bun run prose:sync      # fetch the pinned vale binary and its styles
 bun run lint:prose      # vale: house voice. Errors only
 bun run lint:prose:advice
 ```
@@ -72,10 +71,15 @@ reads "a deploy job" as a mis-conjugated verb rather than a compound noun, and
 reports findings with **exit code 3**, not 1, so anything testing for a
 specific code will pass a failing document.
 
-Vale's binary lives in `.tools/` and its Google and proselint styles in
-`styles/Google` and `styles/proselint`. All three are fetched by `prose:sync`
-and none are committed; only the House vocabulary under `styles/config` is
-ours.
+Vale and LTeX run from container images, so Docker is all a machine needs and
+nothing is downloaded or synced. Vale is `ghcr.io/alrayyes/vale`, run by
+`scripts/vale.sh`, and it carries the Google and proselint styles; only the
+House vocabulary under `styles/config` is ours. LTeX is
+`ghcr.io/alrayyes/ltex-cli-plus`, run by `scripts/ltex.sh`. Each image's tag and
+digest is written once, in `.github/vale/Dockerfile` and
+`.github/ltex/Dockerfile`. The scripts read it from there, so the hooks and CI
+run the same image, and Dependabot's `docker` ecosystem bumps it.
+`scripts/test-prose-images.sh` covers both scripts with a fake `docker`.
 
 CI also runs checks against the built image that the hooks don't: that
 `wrangler --version` works, that the runtime is node and not bun, that bun

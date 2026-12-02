@@ -6,40 +6,13 @@
 # from the hooks, and the copy that knows less is the one that fails a commit
 # over prose nobody wrote.
 #
-# The release is a ~300MB archive carrying its own Java, so it is cached outside
-# the repository and fetched once. After that a run over three documents is
-# about ten seconds, which is why this is in pre-push rather than left to CI.
-# In CI the ltex job's own container is ghcr.io/alrayyes/ltex-cli-plus, built
-# once by that repo rather than fetched fresh here, so ltex-cli-plus is
-# already on PATH there and this script's only job is to skip straight to it.
+# It runs ghcr.io/alrayyes/ltex-cli-plus, the image .github/ltex/Dockerfile
+# pins, so a machine needs docker and nothing else, and the hook and CI cannot
+# use different versions. Where ltex-cli-plus is already on PATH, as inside that
+# image, it runs as it is.
 set -eu
 
-VERSION="18.7.0"
-
-if command -v ltex-cli-plus >/dev/null 2>&1; then
-	CLI="$(command -v ltex-cli-plus)"
-else
-	CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/ltex-ls-plus"
-	HOME_DIR="${CACHE}/${VERSION}/ltex-ls-plus-${VERSION}"
-	CLI="${HOME_DIR}/bin/ltex-cli-plus"
-
-	if [ ! -x "${CLI}" ]; then
-		echo "Fetching ltex-ls-plus ${VERSION} into ${CACHE}"
-		mkdir -p "${CACHE}/${VERSION}"
-		curl -sSfL \
-			"https://github.com/ltex-plus/ltex-ls-plus/releases/download/${VERSION}/ltex-ls-plus-${VERSION}-linux-x64.tar.gz" \
-			| tar xz -C "${CACHE}/${VERSION}"
-	fi
-
-	# The launcher is a Gradle start script and prefers JAVA_HOME over the
-	# runtime shipped beside it. A GitHub runner sets JAVA_HOME to its own
-	# Java 17, the class files are version 65, and 17 reads up to 61 - so it
-	# fails to load rather than falling back. Point it at the JDK that came
-	# in the archive. Not needed inside the pinned image, which carries its
-	# own JRE and no conflicting JAVA_HOME.
-	JAVA_HOME="$(ls -d "${HOME_DIR}"/jdk-*)"
-	export JAVA_HOME
-fi
+cd "$(dirname "$0")/.."
 
 # The files are named rather than passing `.`: LTeX traverses recursively and
 # reads plain text as prose, so a bare dot lints the committed Vale vocabulary
@@ -49,6 +22,25 @@ fi
 # It reports findings with exit code 3, not 1. `set -e` catches any non-zero,
 # which is the right test - anything checking for 1 specifically would pass a
 # failing document.
-exec "${CLI}" \
-	--client-configuration=.ltex.json \
-	README.md CONTRIBUTING.md
+if command -v ltex-cli-plus >/dev/null 2>&1; then
+	exec ltex-cli-plus --client-configuration=.ltex.json README.md CONTRIBUTING.md
+fi
+
+if ! command -v docker >/dev/null 2>&1; then
+	echo "ltex needs docker, or ltex-cli-plus on PATH" >&2
+	exit 1
+fi
+image=$(sed -n 's/^FROM //p' .github/ltex/Dockerfile)
+if [ -z "$image" ]; then
+	echo "no ltex-cli-plus image in .github/ltex/Dockerfile" >&2
+	exit 1
+fi
+# Pulled first, so a download that fails is named and never read as a prose
+# finding.
+if ! docker image inspect "$image" >/dev/null 2>&1 && ! docker pull "$image"; then
+	echo "could not pull $image" >&2
+	exit 1
+fi
+exec docker run --rm --user "$(id -u):$(id -g)" -v "$(pwd -P):/work:ro" -w /work \
+	--entrypoint /usr/local/bin/ltex-cli-plus "$image" \
+	--client-configuration=.ltex.json README.md CONTRIBUTING.md

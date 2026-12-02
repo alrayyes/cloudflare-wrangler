@@ -17,10 +17,9 @@
 		"lint:grammar": "sh scripts/ltex.sh",
 		"lint:md": "markdownlint-cli2",
 		"lint:migrate": "biome migrate --write",
-		"lint:prose": ".tools/vale --glob='!{styles/**,CHANGELOG.md,.claude/**,openspec/**}' --minAlertLevel=error .",
-		"lint:prose:advice": ".tools/vale --glob='!{styles/**,CHANGELOG.md,.claude/**,openspec/**}' .",
-		"prepare": "test -n \"$CI\" || lefthook install",
-		"prose:sync": "bun run scripts/install-vale.ts && PATH=\".tools:$PATH\" ./scripts/sync-vale-styles.sh"
+		"lint:prose": "./scripts/vale.sh --glob='!{styles/**,CHANGELOG.md,.claude/**,openspec/**}' --minAlertLevel=error .",
+		"lint:prose:advice": "./scripts/vale.sh --glob='!{styles/**,CHANGELOG.md,.claude/**,openspec/**}' .",
+		"prepare": "test -n \"$CI\" || lefthook install"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.9",
