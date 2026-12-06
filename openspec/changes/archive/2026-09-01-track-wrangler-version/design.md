@@ -65,11 +65,11 @@ tooling before this change and stays one after it).
 ## Risks / Trade-offs
 
 - [`wrangler` becomes a real devDependency, so `bun install` now resolves and
-  fetches it locally even though nothing runs it from `node_modules`] →
+fetches it locally even though nothing runs it from `node_modules`] →
   Accepted: every other pinned tool here already works this way, and
   wrangler is a normal, if large, npm package.
 - [The Dockerfile now depends on `package.json` being present in the build
-  context, where before it depended on nothing but itself] → Low risk:
+context, where before it depended on nothing but itself] → Low risk:
   `package.json` already ships in this repo's root and is not excluded by
   `.dockerignore`.
 

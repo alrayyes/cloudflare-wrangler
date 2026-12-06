@@ -11,7 +11,7 @@ pre-push:
     - run: bun run lint
     - run: docker compose run --rm -T hadolint hadolint Dockerfile
     - run: docker build .
-    - name: prettier
+    - name: biome-format
       run: bun run lint:format
     - name: markdownlint
       run: bun run lint:md
@@ -43,8 +43,8 @@ pre-commit:
     - run: git show :Dockerfile | docker compose run --rm -T hadolint hadolint -
       glob: "Dockerfile"
 
-    # Prettier decides the layout and markdownlint then judges what Prettier
-    # produced. The other order has markdownlint fixing something Prettier is
+    # Biome decides the layout and markdownlint then judges what Biome
+    # produced. The other order has markdownlint fixing something Biome is
     # about to overwrite, so these two are a sequence rather than a parallel
     # pair.
     - name: markdown
@@ -53,19 +53,19 @@ pre-commit:
       group:
         piped: true
         jobs:
-          - name: prettier
+          - name: biome-format
             glob: "*.md"
-            run: bunx --bun prettier --write {staged_files}
+            run: bunx --bun biome format --write {staged_files}
           - name: markdownlint
             glob: "*.md"
             run: bunx --bun markdownlint-cli2 --no-globs {staged_files}
 
     # YAML gets the same formatter and nothing judges the result afterwards,
     # so it is one job rather than a pipe.
-    - name: prettier-yaml
+    - name: biome-format-yaml
       glob: "*.{yml,yaml}"
       stage_fixed: true
-      run: bunx --bun prettier --write {staged_files}
+      run: bunx --bun biome format --write {staged_files}
 
     # Style. Fast enough for a commit, and advice rather than a verdict:
     # --minAlertLevel=error means the warnings are reported without failing

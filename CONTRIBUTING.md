@@ -38,22 +38,22 @@ formatter. They are the public face of a public repository, so a dead link or a
 mangled article is as much a defect as a broken build.
 
 ```sh
-bun run format          # prettier, writing: markdown and yaml layout
-bun run lint:format     # prettier, check only
+bun run format          # biome, writing: markdown and yaml layout
+bun run lint:format     # biome, check only
 bun run lint:md         # markdownlint: structure, and an 80 column limit
 bun run lint:grammar    # ltex: grammar and spelling. Fails the build
 bun run lint:prose      # vale: house voice. Errors only
 bun run lint:prose:advice
 ```
 
-Two things about that split are deliberate. **Prettier runs before
-markdownlint**, always: Prettier decides layout and markdownlint judges what
-Prettier produced, and the other order gets you a hook that fails twice and
+Two things about that split are deliberate. **Biome runs before
+markdownlint**, always: Biome decides layout and markdownlint judges what
+Biome produced, and the other order gets you a hook that fails twice and
 fixes nothing. And **LTeX can fail a build where Vale mostly cannot** —
 mechanics have a right answer, style is advice, and style that blocks a merge
 teaches people `--no-verify`.
 
-`bun run format` fixes almost every complaint from Prettier or the Markdown
+`bun run format` fixes almost every complaint from Biome or the Markdown
 linter. If `lint:format` is red, run it rather than arguing with a rule.
 
 A gotcha worth knowing before it costs you a red pipeline: **Vale and LTeX keep
@@ -143,7 +143,7 @@ every rotation. The base image digest is still pinned.
 
 Dependabot's `bun` and `docker` ecosystems raise image-affecting bumps as
 `fix(deps):` rather than `chore(deps):`, so they cut a release and
-republish. Tooling bumps (biome, Prettier, and the
+republish. Tooling bumps (Biome and the
 rest of `bun-dependencies`) stay `chore(deps):` — they aren't in the image,
 so a new one shouldn't produce a new tag.
 
