@@ -1,4 +1,4 @@
-# Prettier decides layout and markdownlint judges what Prettier produced, so
+# Biome decides layout and markdownlint judges what Biome produced, so
 # every rule the two could disagree about comes off. That list is not
 # hand-rolled: markdownlint ships it beside the rules themselves and maintains
 # it there, which is 23 rules covering heading style, blanks around headings
@@ -7,9 +7,9 @@
 extends: "markdownlint/style/prettier"
 
 config:
-  # That style drops MD013 on the grounds that Prettier reflows prose - which
+  # That style drops MD013 on the grounds that Biome reflows prose - which
   # it only does on proseWrap "always" or "never". This repo is on "preserve",
-  # where Prettier never moves a line break, so the check is still ours and
+  # where Biome never moves a line break, so the check is still ours and
   # still worth having.
   #
   # Under the alias, never as MD013: `extends` merges on the literal key rather

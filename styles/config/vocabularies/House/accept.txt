@@ -3,7 +3,7 @@
 # way they appear on a command line - and Vale.Terms holds the prose to it.
 Alpine
 apk
-biome
+Biome
 bun
 bunx
 [Cc]ommitlint

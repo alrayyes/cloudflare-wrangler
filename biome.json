@@ -7,7 +7,7 @@
 	},
 	"files": {
 		"ignoreUnknown": false,
-		"includes": ["**", "!**/*.md"]
+		"includes": ["**", "!node_modules", "!.claude", "!CHANGELOG.md"]
 	},
 	"formatter": {
 		"enabled": true,
@@ -30,6 +30,22 @@
 			"source": {
 				"organizeImports": "on"
 			}
+		}
+	},
+	"markdown": {
+		"parser": {
+			"frontmatter": true
+		},
+		"formatter": {
+			"enabled": true
+		},
+		"linter": {
+			"enabled": false
+		}
+	},
+	"yaml": {
+		"formatter": {
+			"enabled": true
 		}
 	}
 }

@@ -10,10 +10,10 @@
 	"license": "GPL-3.0-or-later",
 	"author": "Ryan Kes <511318+alrayyes@users.noreply.github.com>",
 	"scripts": {
-		"format": "prettier --write .",
+		"format": "biome format --write",
 		"lint": "biome check",
 		"lint:fix": "biome check --write --no-errors-on-unmatched",
-		"lint:format": "prettier --check .",
+		"lint:format": "biome format .",
 		"lint:grammar": "sh scripts/ltex.sh",
 		"lint:md": "markdownlint-cli2",
 		"lint:migrate": "biome migrate --write",
@@ -28,7 +28,6 @@
 		"@fission-ai/openspec": "2.2.0",
 		"lefthook": "2.2.4",
 		"markdownlint-cli2": "0.24.2",
-		"prettier": "3.10.1",
 		"sort-package-json": "4.1.0",
 		"wrangler": "4.169.1"
 	}

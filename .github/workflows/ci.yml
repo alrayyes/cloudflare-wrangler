@@ -61,8 +61,8 @@ jobs:
   # the job name should say which tier failed. A grammar error is a mistake and
   # a style alert is an opinion, and they get answered differently.
 
-  # Layout and structure. Prettier decides the layout, markdownlint judges what
-  # Prettier produced - so `--check` runs first and a failure there means "run
+  # Layout and structure. Biome decides the layout, markdownlint judges what
+  # Biome produced - so `--check` runs first and a failure there means "run
   # bun run format", not "argue with a rule".
   markdown:
     runs-on: ubuntu-24.04
