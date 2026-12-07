@@ -5,6 +5,13 @@ no longer exists. Those entries are kept for the record, but their commit and
 compare links are gone: this repository starts from a single import commit, so there
 is nothing for them to point at.
 
+## [1.3.26](https://github.com/alrayyes/cloudflare-wrangler/compare/1.3.25...1.3.26) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps-dev:** bump wrangler from 4.169.1 to 4.171.0 ([#154](https://github.com/alrayyes/cloudflare-wrangler/issues/154)) ([2cbf66b](https://github.com/alrayyes/cloudflare-wrangler/commit/2cbf66be87a2a14012e9805ad7ce8d2aa130f4c1))
+
 ## [1.3.25](https://github.com/alrayyes/cloudflare-wrangler/compare/1.3.24...1.3.25) (2026-12-02)
 
 
