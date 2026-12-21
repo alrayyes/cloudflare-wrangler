@@ -5,6 +5,15 @@ no longer exists. Those entries are kept for the record, but their commit and
 compare links are gone: this repository starts from a single import commit, so there
 is nothing for them to point at.
 
+## [1.3.28](https://github.com/alrayyes/cloudflare-wrangler/compare/1.3.27...1.3.28) (2026-12-21)
+
+
+### Bug Fixes
+
+* **deps-dev:** bump the bun-dependencies group with 3 updates ([#165](https://github.com/alrayyes/cloudflare-wrangler/issues/165)) ([2838b48](https://github.com/alrayyes/cloudflare-wrangler/commit/2838b48bf033df544ee85efc6412e79a0688aee7))
+* **deps-dev:** bump wrangler from 4.173.1 to 4.176.0 ([#166](https://github.com/alrayyes/cloudflare-wrangler/issues/166)) ([b80dfe8](https://github.com/alrayyes/cloudflare-wrangler/commit/b80dfe8670a9952d38d6924efcc43404fc3a09cb))
+* **deps:** bump node from 26.15.0-alpine to 26.15.1-alpine ([#163](https://github.com/alrayyes/cloudflare-wrangler/issues/163)) ([0fd8e42](https://github.com/alrayyes/cloudflare-wrangler/commit/0fd8e421799acd94ea9698717d6174e215149d4c))
+
 ## [1.3.27](https://github.com/alrayyes/cloudflare-wrangler/compare/1.3.26...1.3.27) (2026-12-14)
 
 
