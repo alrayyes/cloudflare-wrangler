@@ -13,7 +13,7 @@
 # honest. oven/bun's images put /usr/local/bun-node-fallback-bin/node -> bun at
 # the end of PATH, so a bun-only image satisfies that shebang with bun and hides
 # the swap behind a symlink nothing in this file mentions.
-FROM oven/bun:1.4.5-alpine@sha256:da816670775f4c2b4e990b6b1847cf5540dcdc721a42033dd331ce7a88ba6a3b AS build
+FROM oven/bun:1.5.0-alpine@sha256:7e147893b5d516a55e86dddb9e2613c9ff255533f43d88ae870f5fc86e897645 AS build
 
 # bun's global bin is $BUN_INSTALL/bin - the same shape as pnpm 11's $PNPM_HOME/bin.
 # The trap is BUN_INSTALL_BIN, which overrides it outright and which oven's images
