@@ -22,13 +22,13 @@
 		"prepare": "test -n \"$CI\" || lefthook install"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.11",
+		"@biomejs/biome": "2.6.12",
 		"@commitlint/cli": "21.3.0",
 		"@commitlint/config-conventional": "21.3.0",
-		"@fission-ai/openspec": "2.4.1",
+		"@fission-ai/openspec": "2.4.2",
 		"lefthook": "2.3.3",
-		"markdownlint-cli2": "0.24.2",
-		"sort-package-json": "4.1.0",
+		"markdownlint-cli2": "0.25.0",
+		"sort-package-json": "4.2.1",
 		"wrangler": "4.177.0"
 	}
 }
